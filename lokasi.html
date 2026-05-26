@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lokasi — aldi's coffee</title>
+<meta name="description" content="24 cabang aldi's coffee di seluruh Indonesia. Cari yang terdekat dari rumahmu." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Hanken+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="images/4.png" />
+<style>
+  .map-card {
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 36px;
+    margin-bottom: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-card::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.55;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .map-card-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+  .map-svg { background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius-s); padding: 24px; }
+  .map-card h2 { font-family: var(--font-display); font-size: clamp(36px, 4.5vw, 56px); line-height: 1; letter-spacing: -0.025em; font-weight: 400; margin: 12px 0 16px; }
+  .map-card h2 em { font-style: italic; color: var(--electric); }
+  .map-card p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; margin-bottom: 24px; max-width: 480px; }
+  .map-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 32px; padding-top: 18px; border-top: 1px dashed var(--line-2); }
+  .map-legend .city { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; align-items: baseline; }
+  .map-legend .city b { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 18px; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+  .map-legend .city span { color: var(--electric); font-weight: 600; }
+  .city-section { margin-bottom: 80px; }
+  .city-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 18px; border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 0;
+  }
+  .city-head h3 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+  .city-head .total { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 1024px) {
+    .map-card-inner { grid-template-columns: 1fr; }
+    .map-legend { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="announce-track">
+    <span><i>baru</i> · cabang aldi's coffee senopati buka senin · <i>promo</i> gratis upsize tiap selasa · <i>kopi&nbsp;hari&nbsp;ini</i> tubruk gayo &amp; flat&nbsp;white tobacco · ikuti @aldis.coffee · <i>baru</i> cabang aldi's coffee senopati buka senin · ikuti @aldis.coffee ·</span>
+    <span><i>baru</i> · cabang aldi's coffee senopati buka senin · <i>promo</i> gratis upsize tiap selasa · <i>kopi&nbsp;hari&nbsp;ini</i> tubruk gayo &amp; flat&nbsp;white tobacco · ikuti @aldis.coffee · <i>baru</i> cabang aldi's coffee senopati buka senin · ikuti @aldis.coffee ·</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="logo"><span class="logo-mark">a</span><span><b>aldi's</b> <em>coffee</em></span></a>
+    <nav class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="menu.html">Menu</a>
+      <a href="berita.html">Berita</a>
+      <a href="lokasi.html" class="active">Lokasi</a>
+      <a href="kontak.html">Kontak</a>
+    </nav>
+    <div class="nav-right">
+      <span class="lang"><b>ID</b> / EN</span>
+      <a href="index.html#app" class="btn btn-primary">Unduh App<span class="arr">↗</span></a>
+      <button class="menu-toggle" aria-label="Buka menu"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="reveal-stagger">
+      <span class="label">cabang kami · 24 di 6 kota</span>
+      <h1>mampir <em>ke salah satu</em><br/>cabang kami.</h1>
+      <p class="lede">Setiap cabang kami punya karakter sendiri—Cipete punya pohon mangga di teras, Tebet punya rak buku tetangga, Jogja punya dapur terbuka. Tapi kopi dan keramahannya, sama di mana-mana.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Map card -->
+<section style="background: var(--paper); padding-top: 32px;">
+  <div class="container">
+    <div class="map-card reveal">
+      <div class="map-card-inner">
+        <div class="map-svg">
+          <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+            <!-- Decorative dotted "Indonesia" abstract -->
+            <defs>
+              <pattern id="dots" patternUnits="userSpaceOnUse" width="10" height="10">
+                <circle cx="2" cy="2" r="1" fill="#d6cdb7" />
+              </pattern>
+            </defs>
+            <rect width="600" height="280" fill="url(#dots)" />
+
+            <!-- Abstract island silhouettes -->
+            <g fill="#ede4cc" stroke="#0d0d0d" stroke-width="1.2">
+              <!-- Sumatra -->
+              <path d="M40,80 C 60,60 90,55 110,80 C 130,100 130,140 110,160 C 95,175 75,170 55,150 C 35,130 30,100 40,80 Z" />
+              <!-- Jawa -->
+              <path d="M150,170 C 180,160 240,160 300,170 C 340,178 360,180 380,175 C 395,172 405,178 395,188 C 360,205 270,205 180,195 C 155,192 140,188 150,170 Z" />
+              <!-- Bali -->
+              <ellipse cx="410" cy="185" rx="14" ry="8" />
+              <!-- Kalimantan -->
+              <path d="M200,80 C 230,60 280,60 310,80 C 330,100 330,130 310,140 C 280,155 230,150 200,135 C 180,120 180,100 200,80 Z" />
+              <!-- Sulawesi -->
+              <path d="M380,80 C 395,70 415,72 420,90 C 425,108 410,118 415,135 C 420,150 405,160 395,150 C 388,140 392,125 388,115 C 384,108 372,98 380,80 Z" />
+              <!-- Papua -->
+              <path d="M490,90 C 525,75 565,80 580,105 C 580,130 555,145 525,140 C 500,138 480,125 475,110 C 472,100 478,93 490,90 Z" />
+            </g>
+
+            <!-- City pins -->
+            <!-- Bandung -->
+            <g>
+              <circle cx="265" cy="183" r="6" fill="#1f12ff"/>
+              <circle cx="265" cy="183" r="12" fill="none" stroke="#1f12ff" stroke-width="1" opacity="0.4"/>
+              <text x="270" y="178" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d0d0d" letter-spacing="0.8">BANDUNG · 02</text>
+            </g>
+            <!-- Jakarta -->
+            <g>
+              <circle cx="232" cy="178" r="8" fill="#1f12ff"/>
+              <circle cx="232" cy="178" r="16" fill="none" stroke="#1f12ff" stroke-width="1" opacity="0.4"/>
+              <text x="160" y="173" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d0d0d" letter-spacing="0.8">JAKARTA · 16</text>
+            </g>
+            <!-- Yogyakarta -->
+            <g>
+              <circle cx="295" cy="190" r="5" fill="#1f12ff"/>
+              <circle cx="295" cy="190" r="10" fill="none" stroke="#1f12ff" stroke-width="1" opacity="0.4"/>
+              <text x="300" y="200" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d0d0d" letter-spacing="0.8">JOGJA · 02</text>
+            </g>
+            <!-- Surabaya -->
+            <g>
+              <circle cx="340" cy="186" r="5" fill="#1f12ff"/>
+              <circle cx="340" cy="186" r="10" fill="none" stroke="#1f12ff" stroke-width="1" opacity="0.4"/>
+              <text x="345" y="178" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d0d0d" letter-spacing="0.8">SURABAYA · 01</text>
+            </g>
+            <!-- Bali -->
+            <g>
+              <circle cx="410" cy="185" r="5" fill="#1f12ff"/>
+              <circle cx="410" cy="185" r="10" fill="none" stroke="#1f12ff" stroke-width="1" opacity="0.4"/>
+              <text x="416" y="200" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d0d0d" letter-spacing="0.8">BALI · 02</text>
+            </g>
+            <!-- Medan -->
+            <g>
+              <circle cx="75" cy="105" r="5" fill="#1f12ff"/>
+              <circle cx="75" cy="105" r="10" fill="none" stroke="#1f12ff" stroke-width="1" opacity="0.4"/>
+              <text x="82" y="100" font-family="JetBrains Mono, monospace" font-size="9" fill="#0d0d0d" letter-spacing="0.8">MEDAN · 01</text>
+            </g>
+
+            <!-- Decorative compass -->
+            <g transform="translate(540, 50)">
+              <circle r="22" fill="#fff" stroke="#0d0d0d" stroke-width="1.2"/>
+              <path d="M0,-16 L4,0 L0,16 L-4,0 Z" fill="#1f12ff" stroke="#0d0d0d" stroke-width="0.8"/>
+              <text x="0" y="-25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="0.8">U</text>
+            </g>
+
+            <!-- Title -->
+            <text x="30" y="40" font-family="Fraunces, serif" font-style="italic" font-size="22" fill="#0d0d0d">aldi's coffee, di seluruh negeri.</text>
+            <text x="30" y="56" font-family="JetBrains Mono, monospace" font-size="9" fill="#6a665c" letter-spacing="0.8">24 CABANG · 6 KOTA · DIPERBARUI MEI 2026</text>
+          </svg>
+        </div>
+        <div>
+          <span class="kicker">peta tetangga</span>
+          <h2>kami di <em>6 kota,</em><br/>24 sudut.</h2>
+          <p>Cari cabang terdekat dari rumahmu. Setiap titik adalah satu rumah kecil yang siap menyambut—dengan kopi, musik medium, dan ngobrol seperlunya.</p>
+          <div class="map-legend">
+            <div class="city"><b>Jakarta</b><span>16 cabang</span></div>
+            <div class="city"><b>Bandung</b><span>02 cabang</span></div>
+            <div class="city"><b>Yogyakarta</b><span>02 cabang</span></div>
+            <div class="city"><b>Bali</b><span>02 cabang</span></div>
+            <div class="city"><b>Surabaya</b><span>01 cabang</span></div>
+            <div class="city"><b>Medan</b><span>01 cabang</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- City filter -->
+<section style="background: var(--paper);">
+  <div class="container">
+    <div class="menu-tabs reveal" style="margin-bottom: 32px;">
+      <button class="menu-tab active blue">Semua (24)</button>
+      <button class="menu-tab">Jakarta</button>
+      <button class="menu-tab">Bandung</button>
+      <button class="menu-tab">Yogyakarta</button>
+      <button class="menu-tab">Bali</button>
+      <button class="menu-tab">Surabaya</button>
+      <button class="menu-tab">Medan</button>
+    </div>
+  </div>
+</section>
+
+<!-- Locations grid -->
+<section class="section-pad lokasi" style="padding-top: 32px; background: var(--cream);">
+  <div class="container">
+
+    <!-- Jakarta -->
+    <div class="city-section">
+      <div class="city-head"><h3>Jakarta <em>(16)</em></h3><span class="total">cabang aktif</span></div>
+      <div class="loc-grid reveal-stagger">
+        <article class="loc">
+          <div class="num"><span>flagship · 001</span><span class="status">buka</span></div>
+          <h3>aldi's <em>cipete</em></h3>
+          <p class="addr">Jl. Cipete Raya No. 12, Cilandak, Jakarta Selatan 12410</p>
+          <div class="hr"><span>07:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 002</span><span class="status">buka</span></div>
+          <h3>aldi's <em>tebet</em></h3>
+          <p class="addr">Jl. Tebet Barat Dalam Raya 38, Jakarta Selatan 12810</p>
+          <div class="hr"><span>07:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 003</span><span class="status">buka</span></div>
+          <h3>aldi's <em>kemang</em></h3>
+          <p class="addr">Jl. Kemang Selatan VIII No. 4, Jakarta Selatan 12730</p>
+          <div class="hr"><span>08:00 – 23:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 004</span><span class="status">buka</span></div>
+          <h3>aldi's <em>menteng</em></h3>
+          <p class="addr">Jl. HOS Cokroaminoto No. 86, Jakarta Pusat 10350</p>
+          <div class="hr"><span>07:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 005</span><span class="status">buka</span></div>
+          <h3>aldi's <em>kelapa gading</em></h3>
+          <p class="addr">Jl. Boulevard Raya Blok M2 No. 1, Jakarta Utara 14240</p>
+          <div class="hr"><span>08:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 006</span><span class="status">buka</span></div>
+          <h3>aldi's <em>pondok indah</em></h3>
+          <p class="addr">Jl. Metro Pondok Indah Blok TA-15, Jakarta Selatan 12310</p>
+          <div class="hr"><span>08:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 007</span><span class="status">buka</span></div>
+          <h3>aldi's <em>fatmawati</em></h3>
+          <p class="addr">Jl. RS Fatmawati Raya No. 15, Jakarta Selatan 12420</p>
+          <div class="hr"><span>07:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 008</span><span class="status">buka</span></div>
+          <h3>aldi's <em>bsd serpong</em></h3>
+          <p class="addr">The Breeze BSD City, Jl. BSD Grand Boulevard, Tangerang 15345</p>
+          <div class="hr"><span>09:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>baru · 024</span><span class="status">buka 26 mei</span></div>
+          <h3>aldi's <em>senopati</em></h3>
+          <p class="addr">Jl. Senopati Raya No. 78, Kebayoran Baru 12190</p>
+          <div class="hr"><span>07:00 – 23:00</span><span>setiap hari</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Bandung -->
+    <div class="city-section">
+      <div class="city-head"><h3>Bandung <em>(2)</em></h3><span class="total">cabang aktif</span></div>
+      <div class="loc-grid reveal-stagger">
+        <article class="loc">
+          <div class="num"><span>cabang · 023</span><span class="status">buka</span></div>
+          <h3>aldi's <em>cihampelas</em></h3>
+          <p class="addr">Jl. Cihampelas No. 105, Bandung Wetan 40171</p>
+          <div class="hr"><span>08:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 018</span><span class="status">buka</span></div>
+          <h3>aldi's <em>dago</em></h3>
+          <p class="addr">Jl. Ir. H. Juanda No. 220, Bandung 40135</p>
+          <div class="hr"><span>08:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 019</span><span class="status">buka</span></div>
+          <h3>aldi's <em>setiabudi</em></h3>
+          <p class="addr">Jl. Dr. Setiabudi No. 76, Bandung 40141</p>
+          <div class="hr"><span>08:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Yogyakarta -->
+    <div class="city-section">
+      <div class="city-head"><h3>Yogyakarta <em>(2)</em></h3><span class="total">cabang aktif</span></div>
+      <div class="loc-grid reveal-stagger">
+        <article class="loc">
+          <div class="num"><span>cabang · 015</span><span class="status">buka</span></div>
+          <h3>aldi's <em>tirtodipuran</em></h3>
+          <p class="addr">Jl. Tirtodipuran No. 22, Mantrijeron 55143</p>
+          <div class="hr"><span>08:00 – 23:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 016</span><span class="status">buka</span></div>
+          <h3>aldi's <em>kotabaru</em></h3>
+          <p class="addr">Jl. Suroto No. 14, Kotabaru 55224</p>
+          <div class="hr"><span>08:00 – 23:00</span><span>setiap hari</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Bali -->
+    <div class="city-section">
+      <div class="city-head"><h3>Bali <em>(2)</em></h3><span class="total">cabang aktif</span></div>
+      <div class="loc-grid reveal-stagger">
+        <article class="loc">
+          <div class="num"><span>cabang · 020</span><span class="status">buka</span></div>
+          <h3>aldi's <em>canggu</em></h3>
+          <p class="addr">Jl. Pantai Berawa No. 88, Tibubeneng, Badung 80361</p>
+          <div class="hr"><span>07:00 – 23:00</span><span>setiap hari</span></div>
+        </article>
+        <article class="loc">
+          <div class="num"><span>cabang · 021</span><span class="status">buka</span></div>
+          <h3>aldi's <em>ubud</em></h3>
+          <p class="addr">Jl. Hanoman No. 22, Ubud 80571</p>
+          <div class="hr"><span>07:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Surabaya -->
+    <div class="city-section">
+      <div class="city-head"><h3>Surabaya <em>(1)</em></h3><span class="total">cabang baru</span></div>
+      <div class="loc-grid reveal-stagger">
+        <article class="loc">
+          <div class="num"><span>cabang · 022</span><span class="status">buka</span></div>
+          <h3>aldi's <em>tunjungan</em></h3>
+          <p class="addr">Jl. Tunjungan No. 50, Genteng, Surabaya 60275</p>
+          <div class="hr"><span>08:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Medan -->
+    <div class="city-section">
+      <div class="city-head"><h3>Medan <em>(1)</em></h3><span class="total">cabang aktif</span></div>
+      <div class="loc-grid reveal-stagger">
+        <article class="loc">
+          <div class="num"><span>cabang · 017</span><span class="status">buka</span></div>
+          <h3>aldi's <em>polonia</em></h3>
+          <p class="addr">Jl. Mongonsidi No. 9, Medan Polonia 20157</p>
+          <div class="hr"><span>08:00 – 22:00</span><span>setiap hari</span></div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA: jadi partner -->
+<section class="section-pad nl">
+  <div class="container nl-inner">
+    <div class="reveal">
+      <span class="kicker" style="color: var(--electric-tint);">mau ada aldi's di kotamu?</span>
+      <h2>jadilah <em>tetangga,</em><br/>atau jadilah partner.</h2>
+      <p>Kami buka peluang kemitraan untuk kota-kota baru. Atau kalau kamu cuma mau cabang aldi's di komplekmu—kasih tau, kami catat.</p>
+    </div>
+    <div class="reveal">
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="kontak.html" class="btn btn-cream">Ajukan kemitraan <span class="arr">→</span></a>
+        <a href="kontak.html" class="btn" style="background: var(--sun); color: var(--ink);">Usul kota baru <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-big">aldi's coffee.<small>2020 — sekarang.</small></div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>tentang kami</h4>
+        <p>Brand kopi Indonesia, dimulai di garasi kecil di Cipete. Sekarang kami hadir di 24 sudut kota, tetap dengan obsesi yang sama: jadi tetangga yang baik.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="4" r="0.8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 1.5v8.2a2.3 2.3 0 1 1-2.3-2.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M10 1.5c.2 1.5 1.4 2.7 3 2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M7 6l3 2-3 2V6z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Spotify"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 6.5c2-.5 4.5-.5 7 1 M5 9c1.5-.3 3.5-.3 5.5 1 M5.5 11.5c1-.2 2.5-.2 4 .7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>jelajahi</h4><ul><li><a href="tentang.html">Tentang kami</a></li><li><a href="menu.html">Menu lengkap</a></li><li><a href="berita.html">Berita &amp; cerita</a></li><li><a href="lokasi.html">Cabang kami</a></li><li><a href="#">Karir di aldi's</a></li></ul></div>
+      <div class="footer-col"><h4>bantuan</h4><ul><li><a href="kontak.html">Hubungi kami</a></li><li><a href="kontak.html">FAQ</a></li><li><a href="index.html#app">Unduh app</a></li><li><a href="#">Kerja sama</a></li><li><a href="#">Press kit</a></li></ul></div>
+      <div class="footer-col"><h4>sapa kami</h4><ul><li>halo@aldis.coffee</li><li>+62 811 2024 020</li><li>WA: +62 811 2024 021</li><li>Jl. Cipete Raya No. 12<br/>Jakarta Selatan 12410</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span class="tag"><span class="dot"></span> © <span data-year>2026</span> aldi's coffee · dibuat di jakarta dengan ♥</span>
+      <span>syarat &amp; ketentuan · privasi · cookies</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.menu-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(x => x.classList.remove('active','blue'));
+      t.classList.add('active','blue');
+    });
+  });
+</script>
+</body>
+</html>
