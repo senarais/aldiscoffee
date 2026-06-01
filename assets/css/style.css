@@ -120,26 +120,13 @@ section { position: relative; }
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 22px;
-  letter-spacing: -0.02em;
+  line-height: 0;
 }
-.logo-mark {
-  width: 36px; height: 36px;
-  border-radius: 999px;
-  background: var(--electric);
-  display: grid; place-items: center;
-  color: var(--paper);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.04em;
+.logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
 }
-.logo b { font-weight: 400; }
-.logo em { color: var(--electric); font-style: italic; }
 
 .nav-links {
   display: flex; gap: 8px; align-items: center;
@@ -1588,7 +1575,29 @@ section { position: relative; }
 }
 
 @media (max-width: 720px) {
+  .hero-visual {
+    height: 420px;
+    max-width: 360px;
+    margin: 24px auto 0;
+    display: block;
+  }
+  .hero-cup {
+    width: 78%;
+    filter: drop-shadow(0 24px 36px rgba(31,18,255,0.18)) drop-shadow(0 6px 14px rgba(0,0,0,0.08));
+  }
+  .hero-bgshape { inset: 8% 6% 8% 6%; }
+  .hero-tag { font-size: 16px; }
+  .tag-1 { top: 4%; left: 0%; transform: rotate(-6deg); }
+  .tag-2 { top: 0%; right: 0%; transform: rotate(5deg); }
+  .tag-3 { display: none; }
+  .tag-4 { display: none; }
+  .hero-tag svg { display: none; }
+  .sticker-1 { width: 78px; height: 78px; top: auto; bottom: -10px; right: -4px; }
+  .sticker-1 span { font-size: 8px; max-width: 56px; }
+  .sticker-2 { bottom: auto; top: 40%; left: -8px; font-size: 9px; padding: 6px 10px; }
+
   .nav { grid-template-columns: auto auto; }
+  .logo-img { height: 44px; }
   .nav-links { display: none; }
   .nav-links.open {
     display: flex; position: absolute;
